@@ -11,7 +11,10 @@ bun install --frozen-lockfile
 ```
 
 The preview binds to loopback and uses a stable checkout-specific port. Set `PORT`
-to override it. Bun loads local `.env`; `.env.example` documents optional configuration.
+to override it. Builds and previews are offline by default, so project cards say live
+activity is not part of the build. To preview the activity board with real data, run
+`SITE_ACTIVITY=github GITHUB_TOKEN="$(gh auth token)" ./scripts/dev.sh`; the token is
+optional and only raises GitHub's rate limit. The preview fetches once at startup. Bun loads local `.env`; `.env.example` documents optional configuration.
 The preview rebuilds on requests so JSON, Markdown, and CSS edits appear on refresh;
 Bun watch restarts it when imported code changes. It serves only generated output.
 
@@ -34,4 +37,5 @@ lockfile. CI installs with `bun install --frozen-lockfile`; all action reference
 are pinned to verified commits. Keep dependency update PRs bounded and review changes.
 
 The site uses original local SVG/CSS, system fonts, and no third-party scripts,
-analytics, visitor storage, or model APIs. Markdown raw HTML is disabled at rendering.
+analytics, visitor storage, or model APIs. Its one first-party script turns dates into
+relative times and makes no network requests. Markdown raw HTML is disabled at rendering.
