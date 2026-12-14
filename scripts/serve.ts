@@ -1,13 +1,15 @@
 import { resolve, sep } from "node:path";
-import { basePath, build } from "./build";
+import { basePath, build, siteActivity } from "./build";
 import { previewPort } from "./ports";
 
 const root = process.cwd();
 const base = basePath(process.env.SITE_BASE_PATH);
 const output = resolve(root, "dist");
+// Fetched once per preview start, so request-time rebuilds stay offline.
+const activity = await siteActivity(root);
 let building: ReturnType<typeof build> | undefined;
 async function rebuild() {
-  building ??= build(root, base).finally(() => {
+  building ??= build(root, base, output, activity).finally(() => {
     building = undefined;
   });
   await building;
