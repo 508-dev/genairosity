@@ -3,9 +3,28 @@
 Production: https://genairosity.com/
 
 The `Checks and Pages` GitHub Actions workflow checks every pull request. Pushes to
-`main` and manual dispatches from `main` run the same checks, build the static site,
-and deploy the Pages artifact. Only the deployment job has Pages write/OIDC access.
-No model calls, provider credentials, or application server are involved.
+`main`, manual dispatches from `main`, and an hourly schedule run the same checks,
+build the static site, and deploy the Pages artifact. Only the deployment job has
+Pages write/OIDC access. No model calls, provider credentials, or application server
+are involved.
+
+## Live project activity
+
+The homepage board and each project page show the registered repositories' recent
+commits, weekly commit counts for the last 12 weeks, and open issue and pull request
+counts. The build fetches them from the public GitHub API when `SITE_ACTIVITY=github`;
+the workflow sets this for every event except pull requests and passes its read-only
+`GITHUB_TOKEN` for the rate limit. Visitors' browsers never contact GitHub: the data
+is baked into the HTML, and `site/live.js` only rewrites dates as relative times.
+
+The hourly schedule (`17 * * * *`) is what keeps the board current; a project's push
+appears at the next run. A repository that cannot be read is skipped with a warning
+and its card says activity is unavailable, so one failure does not block publishing.
+If no repository can be read, the build fails and the previous deployment stays live.
+GitHub disables scheduled workflows in public repositories after 60 days without
+repository activity; re-enable it from the Actions tab if the board's "last checked"
+time stops advancing. Activity is presentation only. `projects.json` remains the
+status authority, and the phase track shows its `status` field.
 
 ## Custom domain and link prefix
 

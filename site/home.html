@@ -15,6 +15,7 @@
           >Explore the investigations <span aria-hidden="true">↘</span></a
         ><a class="text-link" href="{{BASE}}/contribute/">Bring something to the table ↗</a>
       </div>
+      {{ HERO_LATEST }}
       <p class="hero-footnote">Human curiosity. Open collaboration. AI, when it helps.</p>
     </div>
     <div class="hero-art">
@@ -39,8 +40,25 @@
       ><span>Shared with everyone</span>
     </div>
   </div>
+  <section class="projects wrap" id="projects" aria-labelledby="projects-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow live-eyebrow">
+          <span class="live-dot" aria-hidden="true"></span>01 / LIVE FROM THE PROJECTS
+        </p>
+        <h2 id="projects-title">
+          The work taking shape<span class="count">{{ PROJECT_COUNT }}</span>
+        </h2>
+      </div>
+      <p>
+        A project starts here when a maintainer registers its repository. Each one owns its scope,
+        research, and work queue.{{ ACTIVITY_STAMP }}
+      </p>
+    </div>
+    {{ PROJECTS }}
+  </section>
   <section class="intro wrap" aria-labelledby="intro-title">
-    <p class="eyebrow">01 / THE IDEA</p>
+    <p class="eyebrow">02 / THE IDEA</p>
     <div>
       <h2 id="intro-title">More software freedom.<br>Less starting from zero.</h2>
       <p>
@@ -58,7 +76,7 @@
   <section class="investigations wrap" id="candidates" aria-labelledby="candidates-title">
     <div class="section-heading">
       <div>
-        <p class="eyebrow">02 / FIRST QUESTIONS</p>
+        <p class="eyebrow">03 / FIRST QUESTIONS</p>
         <h2 id="candidates-title">On our minds<span class="count">{{ CANDIDATE_COUNT }}</span></h2>
       </div>
       <p>
@@ -80,7 +98,7 @@
     <div class="wrap">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">03 / FROM IDEA TO SOMETHING USEFUL</p>
+          <p class="eyebrow">04 / FROM IDEA TO SOMETHING USEFUL</p>
           <h2 id="how-title">A process you can join.</h2>
         </div>
         <a class="text-link" href="{{BASE}}/contribute/">The contributor guide ↗</a>
@@ -112,21 +130,6 @@
         </article>
       </div>
     </div>
-  </section>
-  <section class="projects wrap" id="projects" aria-labelledby="projects-title">
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow">04 / REGISTERED PROJECTS</p>
-        <h2 id="projects-title">
-          The work taking shape<span class="count">{{ PROJECT_COUNT }}</span>
-        </h2>
-      </div>
-      <p>
-        A project starts here when a maintainer registers its repository. Each one owns its scope,
-        research, and work queue.
-      </p>
-    </div>
-    {{ PROJECTS }}
   </section>
   <section class="invitation wrap" aria-labelledby="invitation-title">
     <div>
